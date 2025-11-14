@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>CTF Terminal</title>
+<style>
+    body {
+        background: black;
+        color: #00ff00;
+        font-family: "Courier New", monospace;
+        padding: 20px;
+    }
+    #term {
+        white-space: pre-line;
+        font-size: 18px;
+    }
+    .cursor {
+        display: inline-block;
+        width: 10px;
+        background: #00ff00;
+        animation: blink 0.7s infinite;
+    }
+    @keyframes blink { 50% { background: transparent; } }
+</style>
+</head>
+<body>
+
+<div id="term"></div><span class="cursor"></span>
+
+<script>
+const lines = [
+    "Inicializando ambiente CTF...",
+    "Carregando módulos de exploração...",
+    "Verificando privilégios...",
+    "Conexão estabelecida com o servidor remoto.",
+    "Extraindo dados sensíveis...",
+    "Processando...",
+    "Processo concluído.",
+    "Abrindo painel seguro..."
+];
+
+let i = 0;
+function typeLine() {
+    if (i < lines.length) {
+        document.getElementById("term").innerHTML += lines[i] + "\n";
+        i++;
+        setTimeout(typeLine, 700);
+    } else {
+        setTimeout(() => {
+            window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+        }, 1000);
+    }
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
